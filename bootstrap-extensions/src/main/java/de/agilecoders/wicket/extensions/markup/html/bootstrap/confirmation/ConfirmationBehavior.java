@@ -3,12 +3,12 @@ package de.agilecoders.wicket.extensions.markup.html.bootstrap.confirmation;
 import de.agilecoders.wicket.core.markup.html.bootstrap.behavior.BootstrapJavascriptBehavior;
 import de.agilecoders.wicket.core.util.References;
 import org.apache.wicket.Component;
+import org.apache.wicket.core.util.string.JavaScriptUtils;
 import org.apache.wicket.markup.head.IHeaderResponse;
 import org.apache.wicket.markup.head.JavaScriptHeaderItem;
-import org.apache.wicket.resource.JQueryPluginResourceReference;
+import org.apache.wicket.markup.head.OnDomReadyHeaderItem;
+import org.apache.wicket.request.resource.JavaScriptResourceReference;
 import org.apache.wicket.util.lang.Args;
-
-import static de.agilecoders.wicket.jquery.JQuery.$;
 
 /**
  * A behavior that shows a popover with OK/Cancel buttons to confirm an action.
@@ -51,15 +51,12 @@ public class ConfirmationBehavior extends BootstrapJavascriptBehavior {
     public void renderHead(Component component, IHeaderResponse response) {
         super.renderHead(component, response);
 
-        References.renderWithFilter(response, JavaScriptHeaderItem.forReference(new JQueryPluginResourceReference(ConfirmationBehavior.class, "bootstrap-confirmation.js")));
+        References.renderWithFilter(response, JavaScriptHeaderItem.forReference(new JavaScriptResourceReference(ConfirmationBehavior.class, "bootstrap-confirmation.js")));
 
+        final String rootSelector = selector != null ? selector : component.getMarkupId();
+        config.withRootSelector(rootSelector);
 
-        if (selector == null) {
-            config.withRootSelector(component.getMarkupId());
-            response.render($(component).chain("confirmation", config).asDomReadyScript());
-        } else {
-            config.withRootSelector(selector);
-            response.render($(selector).chain("confirmation", config).asDomReadyScript());
-        }
+        response.render(OnDomReadyHeaderItem.forScript(
+                "confirmation('#" + JavaScriptUtils.escapeQuotes(rootSelector) + "', " + config.toJsonString() + ")"));
     }
 }

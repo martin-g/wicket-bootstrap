@@ -145,7 +145,10 @@
                                 <h1>Confirmation</h1>
                             </div>
 
-                            <p>Add confirmation behavior for buttons and links with <a target="_blank" href="http://mistic100.github.io/Bootstrap-Confirmation/">Bootstrap-Confirmation</a>.</p>
+                            <p>Add confirmation behavior for buttons and links with <code>Bootstrap-Confirmation</code><br/>
+                                Please NOTE: this plugin was originally from <a target="_blank" href="http://mistic100.github.io/Bootstrap-Confirmation/">Bootstrap-Confirmation</a>.
+                                But has beed re-worked to work with <code>Bootstrap5</code>
+                            </p>
 
                             <div class="bs-docs-example">
                                 <form wicket:id="confirmationForm">
@@ -159,6 +162,215 @@
                                     <br/>
                                     <pre wicket:id="linkCode"></pre>
                                 </form>
+                                <div>
+                                    <h3>JS only Bootstrap Confirmation examples</h3>
+                                    <div class="card mb-3">
+                                        <div class="card-header">Basic</div>
+                                        <div class="card-body">
+                                            <button class="btn btn-primary" data-toggle="confirmation">Confirmation</button>
+                                        </div>
+                                    </div>
+
+                                    <div class="card mb-3">
+                                        <div class="card-header">Link</div>
+                                        <div class="card-body">
+                                            <a class="btn btn-primary" data-toggle="confirmation" href="https://google.com" target="_blank">Go
+                                                to Google</a>
+                                        </div>
+                                    </div>
+
+                                    <div class="card mb-3">
+                                        <div class="card-header">Customize</div>
+                                        <div class="card-body">
+                                            <button class="btn btn-primary" data-toggle="confirmation" data-btn-ok-label="Continue"
+                                                data-btn-ok-class="btn btn-success" data-btn-ok-icon-class="fa-solid fa-check" data-btn-ok-icon-content=""
+                                                data-btn-cancel-label="Stoooop!" data-btn-cancel-class="btn btn-danger"
+                                                data-btn-cancel-icon-class="fa-solid fa-x" data-btn-cancel-icon-content="" data-title="Is it ok?"
+                                                data-content="This might be dangerous">
+                                                Confirmation
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <div class="card mb-3">
+                                        <div class="card-header">Directions</div>
+                                        <div class="card-body">
+                                            <button class="btn btn-primary" data-toggle="confirmation" data-placement="left">Confirmation on
+                                                left</button>
+                                            <button class="btn btn-primary" data-toggle="confirmation" data-placement="top">Confirmation on
+                                                top</button>
+                                            <button class="btn btn-primary" data-toggle="confirmation" data-placement="bottom">Confirmation on
+                                                bottom</button>
+                                            <button class="btn btn-primary" data-toggle="confirmation" data-placement="right">Confirmation on
+                                                right</button>
+                                        </div>
+                                    </div>
+
+                                    <div class="card mb-3">
+                                        <div class="card-header">Singleton</div>
+                                        <div class="card-body">
+                                            <button class="btn btn-primary" data-toggle="confirmation-singleton" data-singleton="true">Confirmation
+                                                1</button>
+                                            <button class="btn btn-primary" data-toggle="confirmation-singleton" data-singleton="true">Confirmation
+                                                2</button>
+                                        </div>
+                                    </div>
+
+                                    <div class="card mb-3">
+                                        <div class="card-header">Popout</div>
+                                        <div class="card-body">
+                                            <button class="btn btn-primary" data-toggle="confirmation-popout" data-popout="true">Confirmation
+                                                1</button>
+                                            <button class="btn btn-primary" data-toggle="confirmation-popout" data-popout="true">Confirmation
+                                                2</button>
+                                        </div>
+                                    </div>
+
+                                    <div class="card mb-3">
+                                        <div class="card-header">Delegation</div>
+                                        <div class="card-body" id="confirmation-delegate">
+                                            <button class="btn btn-primary">Confirmation 1</button>
+                                            <button class="btn btn-primary">Confirmation 2</button>
+                                        </div>
+                                    </div>
+
+                                    <div class="card mb-3">
+                                        <div class="card-header">Custom event</div>
+                                        <div class="card-body">
+                                            <button class="btn btn-primary" data-toggle="custom-confirmation-events" data-trigger="manual"
+                                                data-confirmation-event="myevent">
+                                                Confirmation
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <div class="card mb-3">
+                                        <div class="card-header">Custom buttons</div>
+                                        <div class="card-body">
+                                            <button class="btn btn-primary" data-toggle="confirmation-custom">Choose your
+                                                transportation</button>
+                                            <button class="btn btn-primary" data-toggle="confirmation-custom-links">Share to</button>
+                                        </div>
+                                    </div>
+
+                                    <div class="card mb-3">
+                                        <div class="card-header">Override data attributes</div>
+                                        <div class="card-body">
+                                            <button class="btn btn-primary" data-toggle="confirmation-override">No overrides</button>
+                                            <button class="btn btn-primary" data-toggle="confirmation-override" data-btn-ok-label="Ok"
+                                                data-btn-ok-class="btn btn-sm btn-success">
+                                                Override OK
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <script>
+                                        document.addEventListener('DOMContentLoaded', () => {
+                                            console.log(`Bootstrap ${bootstrap.Tooltip.VERSION}`);
+                                            console.log(`Bootstrap Confirmation ${Confirmation.VERSION}`);
+
+                                            Confirmation.confirmation('[data-toggle=confirmation]', {
+                                                rootSelector: '[data-toggle=confirmation]',
+                                                container: 'body',
+                                            });
+                                            Confirmation.confirmation('[data-toggle=confirmation-singleton]', {
+                                                rootSelector: '[data-toggle=confirmation-singleton]',
+                                            });
+                                            Confirmation.confirmation('[data-toggle=confirmation-popout]', {
+                                                rootSelector: '[data-toggle=confirmation-popout]',
+                                            });
+
+                                            Confirmation.confirmation('#confirmation-delegate', {
+                                                selector: 'button',
+                                            });
+
+                                            Confirmation.confirmation('[data-toggle=custom-confirmation-events]', {
+                                                rootSelector: '[data-toggle=custom-confirmation-events]',
+                                            }).forEach(element => {
+                                                element.addEventListener('mouseenter', (e) => {
+                                                    Confirmation.confirmation(element, 'show');
+                                                });
+                                                element.addEventListener('myevent', (e) => {
+                                                    alert('"myevent" triggered');
+                                                });
+                                            });
+
+                                            Confirmation.confirmation('[data-toggle=confirmation-override]', {
+                                                rootSelector: '[data-toggle=confirmation-override]',
+                                                btnOkLabel: 'Continue',
+                                                btnCancelLabel: 'Cancel',
+                                            });
+
+                                            Confirmation.confirmation('[data-toggle=confirmation-custom]', {
+                                                rootSelector: '#custom-confirmation',
+                                                title: '',
+                                                onConfirm(value) {
+                                                    alert('You choosed ' + value);
+                                                },
+                                                buttons: [
+                                                    {
+                                                        class: 'btn btn-sm btn-danger',
+                                                        iconClass: 'fa-solid fa-train mr-1',
+                                                        iconContent: '',
+                                                        label: 'Railway',
+                                                        value: 'Railway',
+                                                    },
+                                                    {
+                                                        class: 'btn btn-sm btn-primary',
+                                                        iconClass: 'fa-solid fa-car mr-1',
+                                                        iconContent: '',
+                                                        label: 'Car',
+                                                        value: 'Car',
+                                                    },
+                                                    {
+                                                        class: 'btn btn-sm btn-warning',
+                                                        iconClass: 'fa-solid fa-ship mr-1',
+                                                        iconContent: '',
+                                                        label: 'Boat',
+                                                        value: 'Boat',
+                                                    },
+                                                    {
+                                                        class: 'btn btn-sm btn-secondary',
+                                                        iconClass: 'fa-solid fa-x mr-1',
+                                                        iconContent: '',
+                                                        label: 'Cancel',
+                                                        cancel: true,
+                                                    },
+                                                ],
+                                            });
+
+                                            Confirmation.confirmation('[data-toggle=confirmation-custom-links]', {
+                                                rootSelector: '#custom-confirmation-link',
+                                                title: '',
+                                                buttons: [
+                                                    {
+                                                        label: 'Twitter',
+                                                        iconClass: 'fa-brands fa-twitter fa-lg mr-1',
+                                                        attr: {
+                                                            href: 'https://twitter.com',
+                                                            target: '_blank',
+                                                        },
+                                                    },
+                                                    {
+                                                        label: 'Facebook',
+                                                        iconClass: 'fa-brands fa-facebook fa-lg mr-1',
+                                                        attr: {
+                                                            href: 'https://facebook.com',
+                                                            target: '_blank',
+                                                        },
+                                                    },
+                                                    {
+                                                        label: 'Pinterest',
+                                                        iconClass: 'fa-brands fa-pinterest fa-lg mr-1',
+                                                        attr: {
+                                                            href: 'https://pinterest.com',
+                                                            target: '_blank',
+                                                        },
+                                                    },
+                                                ],
+                                            });
+                                        });
+                                    </script>
+                                </div>
                             </div>
                         </section>
 
