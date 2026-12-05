@@ -1,44 +1,32 @@
 package de.agilecoders.wicket.core.util;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.Properties;
 
-public final class WebJarVersions {
-    private static final Logger LOGGER = LoggerFactory.getLogger(WebJarVersions.class);
-    private static final String VERSION = "version";
-    private static final String[] GROUPS = {"org.webjars.npm", "org.webjars", "org.webjars.bower"};
+public class WebJarVersions {
+    private static final Properties VERSIONS = load();
 
-    private WebJarVersions() {
-    }
+    private WebJarVersions() {}
 
-    public static String of(String artifactId) {
-        for (ClassLoader loader : loaders()) {
-            for (String group : GROUPS) {
-                String path = "META-INF/maven/" + group + '/' + artifactId + "/pom.properties";
-                try (InputStream in = loader.getResourceAsStream(path)) {
-                    if (in != null) {
-                        Properties p = new Properties();
-                        p.load(in);
-                        String version = p.getProperty(VERSION);
-                        if (version != null) {
-                            return version;
-                        }
-                    }
-                } catch (IOException exception) {
-                    LOGGER.error("Error occurred while getting the version", exception);
-                }
-            }
+    public static String of(String key) {
+        String value = VERSIONS.getProperty(key);
+        if (value == null || value.startsWith("${")) {
+            throw new IllegalStateException("Version '" + key + "' was not filtered at build time");
         }
-        throw new IllegalStateException("Cannot determine version of webjar '" + artifactId + "'");
+        return value;
     }
 
-    private static ClassLoader[] loaders() {
-        ClassLoader context = Thread.currentThread().getContextClassLoader();
-        ClassLoader own = WebJarVersions.class.getClassLoader();
-        return context == null || context == own ? new ClassLoader[]{own} : new ClassLoader[]{own, context};
+    private static Properties load() {
+        try (InputStream in = WebJarVersions.class.getResourceAsStream("/webjar-versions.properties")) {
+            if (in == null) {
+                throw new IllegalStateException("webjar-versions.properties not found on the classpath");
+            }
+            Properties p = new Properties();
+            p.load(in);
+            return p;
+        } catch (IOException e) {
+            throw new IllegalStateException("Cannot read webjar-versions.properties", e);
+        }
     }
 }
