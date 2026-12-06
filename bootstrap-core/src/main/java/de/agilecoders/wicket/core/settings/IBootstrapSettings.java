@@ -13,7 +13,7 @@ public interface IBootstrapSettings {
     /**
      * The version of Bootstrap
      */
-    String VERSION = WebJarVersions.of("bootstrap.version");
+    String VERSION = WebJarVersions.of(WebJarVersions.BOOTSTRAP);
 
     /**
      * The version of modernizr

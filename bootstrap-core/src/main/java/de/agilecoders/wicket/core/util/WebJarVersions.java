@@ -5,9 +5,14 @@ import java.io.InputStream;
 import java.util.Properties;
 
 public class WebJarVersions {
+    public static final String BOOTSTRAP = "bootstrap.version";
+    public static final String POPPER = "popper.version";
+    public static final String MODERNIZR = "modernizr.version";
+
     private static final Properties VERSIONS = load();
 
-    private WebJarVersions() {}
+    private WebJarVersions() {
+    }
 
     public static String of(String key) {
         String value = VERSIONS.getProperty(key);
