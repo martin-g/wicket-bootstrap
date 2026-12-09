@@ -1,5 +1,6 @@
 package de.agilecoders.wicket.core.settings;
 
+import de.agilecoders.wicket.core.util.WebJarVersions;
 import org.apache.wicket.request.resource.ResourceReference;
 
 /**
@@ -12,7 +13,7 @@ public interface IBootstrapSettings {
     /**
      * The version of Bootstrap
      */
-    String VERSION = "5.3.9";
+    String VERSION = WebJarVersions.of(WebJarVersions.BOOTSTRAP);
 
     /**
      * The version of modernizr
