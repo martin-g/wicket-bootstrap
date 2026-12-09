@@ -114,6 +114,10 @@
                 <directory>src/main/resources</directory>
             </resource>
             <resource>
+                <directory>src/main/filtered</directory>
+                <filtering>true</filtering>
+            </resource>
+            <resource>
                 <filtering>false</filtering>
                 <directory>src/main/java</directory>
                 <includes>
