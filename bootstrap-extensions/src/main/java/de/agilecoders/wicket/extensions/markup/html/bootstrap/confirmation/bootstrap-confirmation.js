@@ -56,12 +56,17 @@
         }
         return result;
     };
+    const hasJquery = () => window.jQuery && !document.body.hasAttribute('data-bs-no-jquery');
     const triggerEvent = (element, eventName, args) => {
         element.dispatchEvent(new CustomEvent(eventName, {
             bubbles: true,
             cancelable: true,
             detail: ['bypassConfirm', ...args]
         }));
+        // Bridge namespaced custom events (e.g. confirmed.bs.confirmation) to jQuery / Wicket.Event.add
+        if (hasJquery() && eventName.includes('.')) {
+            window.jQuery(element).trigger(eventName, args);
+        }
     }
 
     const DefaultType = {
@@ -630,9 +635,9 @@
 
     globalThis[NAME] = Confirmation.confirmation;
     globalThis.Confirmation = Confirmation;
-    document.addEventListener('DOMContentLoaded', () => {
+    function init() {
         const getjQuery = () => {
-            if (window.jQuery && !document.body.hasAttribute('data-bs-no-jquery')) {
+            if (hasJquery()) {
                 return window.jQuery;
             }
             return null;
@@ -642,12 +647,18 @@
         if ($) {
             const name = Confirmation.NAME;
             const JQUERY_NO_CONFLICT = $.fn[name];
-            $.fn[name] = plugin.jQueryInterface;
+            $.fn[name] = Confirmation.jQueryInterface;
             $.fn[name].Constructor = Confirmation;
             $.fn[name].noConflict = () => {
                 $.fn[name] = JQUERY_NO_CONFLICT;
                 return Confirmation.jQueryInterface;
             }
         }
-    });
+    }
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        // DOMContentLoaded has already fired
+        init();
+    }
 })();
